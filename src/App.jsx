@@ -5,8 +5,6 @@ import {
   UserRound,
   Code2,
   Rocket,
-  Github,
-  Linkedin,
   FileText,
   Menu,
   X,
@@ -34,10 +32,10 @@ function Sidebar({ closeMenu }) {
       <h2>Social Links</h2>
 
       <a href="https://github.com/LuisCompean" target="_blank" rel="noreferrer">
-        <Github /> GitHub
+        <Code2 /> GitHub
       </a>
       <a href="#" onClick={(e) => e.preventDefault()}>
-        <Linkedin /> LinkedIn (add profile)
+        <UserRound /> LinkedIn (add profile)
       </a>
       <a href="#" onClick={(e) => e.preventDefault()}>
         <FileText /> Resume (coming soon)
