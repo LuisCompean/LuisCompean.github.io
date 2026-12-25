@@ -46,52 +46,106 @@ function Sidebar({ closeMenu }) {
   );
 }
 
+
 function About() {
   return (
     <section className="page">
       <div className="intro">
         <div className="profile-placeholder">LC</div>
+
         <div>
           <h1>I'm Luis Compean</h1>
           <p className="subtitle">
-            Computer Science | Data & Reporting | Information Technology
+            Computer Science Graduate | Data & Reporting | Information Technology
           </p>
+
           <p>
-            I'm building my career in technology, with interests in data,
-            reporting, IT, and cybersecurity. Welcome to my portfolio.
+            I'm a Computer Science graduate from the University of Texas at
+            Arlington with an interest in data analysis, reporting,
+            information technology, and cybersecurity. I'm passionate about
+            technology, problem-solving, and continuously developing my skills.
           </p>
+
           <h2>Additional Info</h2>
-          <p>GitHub: LuisCompean</p>
-          <p>Email: Add your professional email</p>
+          <p>Location: Dallas–Fort Worth, Texas</p>
+          <p>
+            GitHub:{" "}
+            <a href="https://github.com/LuisCompean" target="_blank" rel="noreferrer">
+              github.com/LuisCompean
+            </a>
+          </p>
         </div>
       </div>
 
       <hr />
+
       <h2>Education</h2>
       <div className="content-card">
-        <h3>Computer Science</h3>
-        <p>Add your university, degree details, and graduation date here.</p>
+        <h3>University of Texas at Arlington</h3>
+        <p>Bachelor's Degree in Computer Science</p>
+        <p>Graduated: May 2026</p>
       </div>
 
       <hr />
-      <h2>Experience</h2>
+
+      <h2>Work Experience</h2>
+
       <div className="content-card">
-        <h3>Professional Experience</h3>
-        <p>We'll add your work history and relevant responsibilities here.</p>
+        <h3>Aircraft Fueler</h3>
+        <p><strong>Menzies Aviation</strong></p>
+        <p>July 2026 – Present</p>
+        <p>
+          Support aircraft fueling and airport ground operations in a
+          safety-sensitive environment, following operational procedures
+          and maintaining attention to detail.
+        </p>
       </div>
     </section>
   );
 }
 
+
+
 function Projects() {
+  const projects = [
+    {
+      title: "Weather Prediction Using Machine Learning",
+      status: "In Progress",
+      description:
+        "Developing a machine learning project to analyze historical weather data and predict future weather conditions using Python and predictive modeling techniques.",
+      technologies: ["Python", "Machine Learning", "Pandas", "Data Analysis"],
+    },
+    {
+      title: "Cybersecurity Home Lab",
+      status: "Planned",
+      description:
+        "Planning a hands-on cybersecurity lab to explore network security, Linux administration, system monitoring, and basic threat detection.",
+      technologies: ["Linux", "Networking", "Cybersecurity", "Security Monitoring"],
+    },
+  ];
+
   return (
     <section className="page">
       <h1>Projects</h1>
-      <p className="subtitle">A collection of projects I'm building and learning from.</p>
+      <p className="subtitle">
+        Exploring practical applications of computer science, data,
+        machine learning, and cybersecurity.
+      </p>
 
-      <div className="content-card">
-        <h3>Projects coming soon</h3>
-        <p>We'll showcase your strongest technical and data-related projects here.</p>
+      <div className="projects-grid">
+        {projects.map((project) => (
+          <article className="content-card project-card" key={project.title}>
+            <span className="project-status">{project.status}</span>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+
+            <div className="tags">
+              {project.technologies.map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
