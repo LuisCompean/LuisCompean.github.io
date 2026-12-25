@@ -213,11 +213,18 @@ function Skills() {
           {[
             "Python",
             "Java",
+            "C/C++",
             "SQL",
             "Excel",
             "Data Analysis",
             "Cybersecurity",
-            "Git",
+            "Git/GitHub",
+            "REST APIs",
+            "Room",
+            "React",
+            "NumPy",
+            "TensorFlow",
+            "Docker",
             "Linux",
           ].map((skill) => (
             <span key={skill}>{skill}</span>
