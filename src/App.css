@@ -132,22 +132,20 @@
   max-width: 650px;
 }
 
-.profile-placeholder {
+.profile-picture {
   width: 260px;
   height: 260px;
   flex-shrink: 0;
-  border: 1px solid #64748b;
+  object-fit: cover;
+  object-position: center;
   border-radius: 18px;
-  background: #1e293b;
-  display: grid;
-  place-items: center;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 55px;
-  font-weight: 700;
+  border: 2px solid #64748b;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
 }
 
-.light .profile-placeholder {
-  background: #e5e7eb;
+.profile-picture:hover {
+  transform: scale(1.03);
 }
 
 .subtitle {
@@ -276,11 +274,6 @@
     gap: 25px;
   }
 
-  .profile-placeholder {
-    width: 190px;
-    height: 190px;
-  }
-
   .page {
     padding: 100px 22px 45px;
   }
@@ -355,4 +348,19 @@
 
 .project-card h3 {
   margin-top: 0;
+}
+
+.project-highlights {
+  padding-left: 22px;
+  margin: 10px 0 20px;
+  color: #94a3b8;
+  line-height: 1.7;
+}
+
+.project-highlights li {
+  margin-bottom: 10px;
+}
+
+.light .project-highlights {
+  color: #64748b;
 }
