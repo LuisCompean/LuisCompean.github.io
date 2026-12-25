@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import "./App.css";
 
+
 function Sidebar({ closeMenu }) {
   return (
     <aside className="sidebar">
@@ -22,29 +23,41 @@ function Sidebar({ closeMenu }) {
       <NavLink to="/" end onClick={closeMenu}>
         <UserRound /> About
       </NavLink>
+
       <NavLink to="/projects" onClick={closeMenu}>
         <Code2 /> Projects
       </NavLink>
+
       <NavLink to="/skills" onClick={closeMenu}>
         <Rocket /> Skills
       </NavLink>
 
       <hr />
+
       <h2>Social Links</h2>
 
-      <a href="https://github.com/LuisCompean" target="_blank" rel="noreferrer">
+      <a
+        href="https://github.com/LuisCompean"
+        target="_blank"
+        rel="noreferrer"
+      >
         <Code2 /> GitHub
       </a>
-      <a href="#" onClick={(e) => e.preventDefault()}>
-        <UserRound /> LinkedIn (add profile)
+
+      <a
+        href="https://www.linkedin.com/in/luis-compean0613/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <UserRound /> LinkedIn
       </a>
+
       <a href="#" onClick={(e) => e.preventDefault()}>
         <FileText /> Resume (coming soon)
       </a>
     </aside>
   );
 }
-
 
 function About() {
   return (
@@ -59,14 +72,13 @@ function About() {
         <div>
           <h1>I'm Luis Compean</h1>
           <p className="subtitle">
-            Computer Science Graduate | Data & Reporting | Information Technology
+            Computer Science Graduate | Data Analysis | AI & Machine Learning | Cybersecurity
           </p>
 
           <p>
             I'm a Computer Science graduate from the University of Texas at
-            Arlington with an interest in data analysis, reporting,
-            information technology, and cybersecurity. I'm passionate about
-            technology, problem-solving, and continuously developing my skills.
+            Arlington with an interest in cybersecurity, data analysis, and AI related technology. 
+            I enjoy solving challenges related to technology systems and contributing to an organization's success.
           </p>
 
           <h2>Additional Info</h2>
@@ -153,8 +165,8 @@ function Projects() {
     <section className="page">
       <h1>Projects</h1>
       <p className="subtitle">
-        A selection of academic projects and personal projects
-        showcasing my technical and problem-solving skills.
+        A collection of independent and academic engineering projects
+        and learning more about technological systems.
       </p>
 
       <div className="projects-grid">
@@ -185,23 +197,51 @@ function Projects() {
   );
 }
 
+
 function Skills() {
   return (
     <section className="page">
       <h1>Skills</h1>
-      <p className="subtitle">Technologies and areas I'm developing experience in.</p>
+      <p className="subtitle">
+        Technologies and areas I'm developing experience in.
+      </p>
 
+      {/* Technical Skills */}
       <div className="content-card">
         <h3>Technical Skills</h3>
         <div className="tags">
-          {["Python", "Java", "SQL", "Excel", "Data Analysis", "Cybersecurity", "Git", "Linux"].map((skill) => (
+          {[
+            "Python",
+            "Java",
+            "SQL",
+            "Excel",
+            "Data Analysis",
+            "Cybersecurity",
+            "Git",
+            "Linux",
+          ].map((skill) => (
             <span key={skill}>{skill}</span>
           ))}
         </div>
-        <p className="note">
-          These are starter categories, not verified proficiency claims.
-          We'll adjust this list to reflect your actual skills.
-        </p>
+      </div>
+
+      {/* Related Coursework */}
+      <div className="content-card">
+        <h3>Related Coursework</h3>
+        <div className="tags">
+          {[
+            "Data Structures & Algorithms",
+            "Database Systems",
+            "Operating Systems",
+            "Computer Networks",
+            "Software Engineering",
+            "Principles of Artificial Intelligence",
+            "Machine Learning",
+            "Secure Programming",
+          ].map((course) => (
+            <span key={course}>{course}</span>
+          ))}
+        </div>
       </div>
     </section>
   );
