@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import profilePic from "./assets/pro-pfp.png";
+import resumePDF from "./assets/Resume_LFCompean.pdf";
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import {
   UserRound,
@@ -52,8 +52,12 @@ function Sidebar({ closeMenu }) {
         <UserRound /> LinkedIn
       </a>
 
-      <a href="#" onClick={(e) => e.preventDefault()}>
-        <FileText /> Resume (coming soon)
+      <a
+        href={resumePDF}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <FileText /> Resume
       </a>
     </aside>
   );
