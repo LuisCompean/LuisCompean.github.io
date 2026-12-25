@@ -1,0 +1,291 @@
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  transition: background 0.6s, color 0.6s;
+}
+
+.app.dark {
+  color: #f1f5f9;
+  background: linear-gradient(-45deg, #0a142c, #1a2d4b, #0a1630);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+.app.light {
+  color: #111827;
+  background: linear-gradient(-45deg, #f9fafb, #f1f5f9, #eceee9);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.sidebar {
+  width: 288px;
+  min-height: 100vh;
+  padding: 28px 22px;
+  flex-shrink: 0;
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.light .sidebar {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.sidebar h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  margin: 10px 12px 20px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  margin-bottom: 7px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 9px;
+  transition: background 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: #334155;
+}
+
+.light .sidebar a:hover,
+.light .sidebar a.active {
+  background: #cbd5e1;
+}
+
+.sidebar a svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sidebar hr,
+.page hr {
+  border: 0;
+  border-top: 1px solid #64748b55;
+  margin: 28px 8px;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.page {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 110px 65px;
+}
+
+.page h1,
+.page h2,
+.page h3 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.page h1 {
+  font-size: 36px;
+  margin-top: 0;
+}
+
+.page h2 {
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.page h3 {
+  font-size: 20px;
+}
+
+.page p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #94a3b8;
+}
+
+.light .page p {
+  color: #64748b;
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  margin-bottom: 75px;
+}
+
+.intro > div:last-child {
+  max-width: 650px;
+}
+
+.profile-placeholder {
+  width: 260px;
+  height: 260px;
+  flex-shrink: 0;
+  border: 1px solid #64748b;
+  border-radius: 18px;
+  background: #1e293b;
+  display: grid;
+  place-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 55px;
+  font-weight: 700;
+}
+
+.light .profile-placeholder {
+  background: #e5e7eb;
+}
+
+.subtitle {
+  font-size: 20px !important;
+  margin-bottom: 25px;
+}
+
+.content-card {
+  background: #1e293b;
+  border: 1px solid #64748b;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.light .content-card {
+  background: #e5e7eb;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tags span {
+  background: #0f172a;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.light .tags span {
+  background: #f9fafb;
+}
+
+.note {
+  font-size: 14px !important;
+  margin-top: 20px;
+}
+
+.theme-toggle,
+.menu-toggle {
+  position: fixed;
+  top: 20px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid #64748b;
+  background: #334155;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  right: 20px;
+}
+
+.menu-toggle {
+  right: 78px;
+  display: none;
+}
+
+.light .theme-toggle,
+.light .menu-toggle {
+  background: #d1d5db;
+  color: #111827;
+}
+
+.mobile-sidebar {
+  display: none;
+}
+
+.overlay {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .desktop-sidebar {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .mobile-sidebar {
+    display: block;
+    position: fixed;
+    z-index: 90;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-sidebar .sidebar {
+    width: 260px;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 80;
+  }
+
+  .page {
+    padding: 110px 35px 60px;
+  }
+}
+
+@media (max-width: 650px) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .profile-placeholder {
+    width: 190px;
+    height: 190px;
+  }
+
+  .page {
+    padding: 100px 22px 45px;
+  }
+
+  .page h1 {
+    font-size: 29px;
+  }
+}
